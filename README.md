@@ -28,5 +28,14 @@ The model integrates "state-in-time" snapshots (ZFS snapshots) with "immutable t
 * **Event Timeline:** Produces an intuitive HTML report detailing every unauthorized data modification.
 * **Automation:** Reduces incident response time through instant, webhook-based alerting.
 
+## 6. Team & Contributors
+
+This project was a collaborative effort, with each member focusing on a critical component of the database forensic and recovery pipeline:
+
+*   **Vũ (System Orchestration & Integration):** Designed the overall system architecture, configured N8N workflows, integrated all modules into a unified recovery process[cite: 1], and managed final project reporting[cite: 1].
+*   **Thi (Log Analysis & Automated Response):** Developed the logic to identify malicious DELETE/UPDATE queries, built the automated rollback scripts, and simulated attacker scenarios using Bash scripts.
+*   **Phước (Binlog Processing & Data Normalization):** Analyzed MySQL binlogs to extract deletion behavior, standardized log formats for webhooks, and reconstructed lost DELETE queries to support recovery.
+*   **Điền (Snapshot Comparison & Physical Tracking):** Managed ZFS snapshot lifecycle (@before/@after), implemented snapshot differential analysis using `zfs diff`, and developed the HTML output for visual data comparison.
+*   **Dương (Environment & Testing):** Orchestrated the Docker-compose environment, generated sample datasets (10,000+ records), and conducted full-scale system testing to validate the $\ge 99\%$ recovery accuracy.
 ---
 *This project is designed to enhance system resilience against malicious insider threats.*
